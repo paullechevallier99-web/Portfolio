@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Épreuve E6 · Paul Lechevallier</title>
+  <meta name="description" content="Épreuve E6 du BTS SIO SISR de Paul Lechevallier : les deux projets présentés, les compétences du bloc 2 et les autres réalisations.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="e6">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-bg-num" aria-hidden="true">E6</div>
+      <div class="hero-inner">
+        <p class="hero-tag">Bloc 2 · Option SISR</p>
+        <h1 class="hero-h1 is-page">Épreuve <span class="name-last">E6</span></h1>
+        <p class="hero-sub">
+          <strong>Administration des systèmes et des réseaux.</strong> L'épreuve évalue les compétences du bloc 2
+          de l'option SISR. J'y présente deux projets d'infrastructure, chacun détaillé sur sa propre page avec
+          ses documents.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="e6-infra-pme.html">Projet 1 · infra-pme</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <p class="sec-label">01 — Projets</p>
+      <h2 class="sec-title">Les deux <em>projets</em></h2>
+      <div class="project-list">
+        <a class="project-item" href="e6-infra-pme.html">
+          <span class="project-num">01</span>
+          <div>
+            <div class="project-name">infra-pme : une infrastructure de PME reproductible</div>
+            <div class="project-meta">Formation · Baie Proxmox du BTS · Novembre 2026</div>
+            <p class="project-desc">
+              Le socle d'hébergement d'un cabinet comptable fictif : six VM créées et configurées par le code, point
+              d'entrée HTTPS doublé à bascule automatique, supervision avec alertes Discord, sauvegardes chiffrées. Une VM détruite a été remise en service
+              avec ses données en 6 min 06 s, pour un objectif d'une heure.
+            </p>
+            <div class="project-stack">
+              <span class="project-tech">Proxmox VE</span><span class="project-tech">Terraform</span><span class="project-tech">Ansible</span>
+              <span class="project-tech">Docker</span><span class="project-tech">Traefik</span><span class="project-tech">Prometheus</span>
+              <span class="project-tech">Grafana</span><span class="project-tech">restic</span><span class="project-tech">GitHub Actions</span>
+            </div>
+          </div>
+          <span class="project-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="competences">
+      <p class="sec-label">02 — Compétences</p>
+      <h2 class="sec-title">Compétences <em>évaluées</em></h2>
+      <p class="sec-intro">Les compétences du bloc 2 et les projets qui les mobilisent.</p>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead><tr><th scope="col">Compétence</th><th scope="col">Projet 1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">B2.1 · Concevoir une solution d'infrastructure réseau</th><td class="yes"><span class="visually-hidden">oui</span></td></tr>
+            <tr><th scope="row">B2.2 · Installer, tester et déployer une solution d'infrastructure réseau</th><td class="yes"><span class="visually-hidden">oui</span></td></tr>
+            <tr><th scope="row">B2.3 · Exploiter, dépanner et superviser une solution d'infrastructure réseau</th><td class="yes"><span class="visually-hidden">oui</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="site-footer" id="site-footer"></footer>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

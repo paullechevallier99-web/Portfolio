@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>infra-pme · Épreuve E6 · Paul Lechevallier</title>
+  <meta name="description" content="infra-pme, projet 1 de l'épreuve E6 de Paul Lechevallier : une infrastructure de PME reproductible, supervisée, restaurable et à point d'entrée hautement disponible.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="e6">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-bg-num" aria-hidden="true">infra</div>
+      <div class="hero-inner">
+        <p class="hero-tag"><span><a href="e6.html">Épreuve E6</a> · Projet 1</span></p>
+        <h1 class="hero-h1 is-page">infra<span class="name-last">·pme</span></h1>
+        <p class="hero-sub">
+          <strong>Une infrastructure de PME reproductible, supervisée et restaurable.</strong> Le socle d'hébergement
+          d'un cabinet comptable fictif, construit sur la baie Proxmox du BTS : six VM créées et configurées par du code,
+          des services en HTTPS derrière un point d'entrée doublé à bascule automatique, une supervision qui alerte en moins de cinq minutes et des sauvegardes chiffrées dont la
+          restauration est prouvée.
+        </p>
+        <div class="hero-stats">
+          <div><div class="hero-stat-val">6<span> VM</span></div><div class="hero-stat-lab">Dont 5 créées par Terraform</div></div>
+          <div><div class="hero-stat-val">6<span> min 06</span></div><div class="hero-stat-lab">Remise en service, cible 60 min</div></div>
+          <div><div class="hero-stat-val">&lt; 3<span> min 30</span></div><div class="hero-stat-lab">Détection, cible 5 min</div></div>
+          <div><div class="hero-stat-val">0<span> secret</span></div><div class="hero-stat-lab">En clair dans le dépôt</div></div>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#documents">Documents du projet</a>
+          <a class="btn-ghost" href="https://github.com/paullechevallier99-web/infra-pme" target="_blank" rel="noopener">Dépôt GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="besoin">
+      <p class="sec-label">01 — Le besoin</p>
+      <h2 class="sec-title">Un cabinet, <em>un seul administrateur</em></h2>
+      <p class="sec-intro">
+        Anonyme Expertise est un cabinet d'expertise comptable fictif de 25 salariés et 300 clients, avec un seul
+        administrateur. Ses contrats imposent que les données restent dans ses locaux, ce qui exclut le cloud public.
+      </p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Problème constaté</th><th scope="col">Réponse apportée</th></tr></thead>
+          <tbody>
+            <tr><td>Mots de passe dans un fichier Excel partagé</td><td>Vaultwarden en HTTPS : coffre chiffré, partage nominatif et révocable</td></tr>
+            <tr><td>Factures classées à la main</td><td>Application de dépôt qui lit le SIRET, la date et le montant, puis range chaque facture par mois et par fournisseur</td></tr>
+            <tr><td>Pannes découvertes par les utilisateurs</td><td>Prometheus, sondes HTTPS et alertes sur Discord</td></tr>
+            <tr><td>Sauvegarde jamais restaurée</td><td>restic chiffré vers une VM dédiée, restauration testée chaque semaine</td></tr>
+            <tr><td>Un seul administrateur, savoir non écrit</td><td>Terraform, Ansible et documentation versionnés dans Git</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mesures">
+      <p class="sec-label">02 — Exigences</p>
+      <h2 class="sec-title">Des exigences <em>mesurées</em></h2>
+      <p class="sec-intro">Chaque exigence a une cible chiffrée, relevée sur l'infrastructure réelle plutôt qu'estimée.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Exigence</th><th scope="col">Cible</th><th scope="col">Mesuré</th></tr></thead>
+          <tbody>
+            <tr><td>Remise en service (RTO)</td><td>1 heure</td><td class="ok">6 min 06 s</td></tr>
+            <tr><td>Détection d'une panne</td><td>5 minutes</td><td class="ok">moins de 3 min 30 s</td></tr>
+            <tr><td>Perte de données maximale (RPO)</td><td>24 heures</td><td class="ok">sauvegarde nocturne, alerte au-delà de 26 h</td></tr>
+            <tr><td>Sauvegardes</td><td>chiffrées, hors de la machine, testées</td><td class="ok">test de restauration hebdomadaire réussi</td></tr>
+            <tr><td>Reconstruction</td><td>tout depuis Git, sauf la VM admin</td><td class="ok">prouvée sur la VM apps</td></tr>
+            <tr><td>Sécurité</td><td>TLS partout, SSH par clé, aucun secret en clair</td><td class="ok">dépôt public sans aucun secret</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <p class="sec-label">03 — Architecture</p>
+      <h2 class="sec-title">Six VM, <em>une par rôle</em></h2>
+      <p class="sec-intro">
+        Six VM Debian 13, une par rôle, sur le VLAN 19 de la plateforme Proxmox. La VM admin est le seul point
+        d'entrée d'administration ; les cinq autres sont créées, détruites et recréées par Terraform. Le point
+        d'entrée HTTPS est doublé : edge et edge2 partagent l'adresse virtuelle .10.
+      </p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 760 462" role="img" aria-labelledby="arch-titre">
+          <title id="arch-titre">Les postes de l'école accèdent en SSH à la VM admin et en HTTPS à l'adresse virtuelle .10, portée par edge ou edge2. La VM admin administre edge, edge2, apps, obs et backup. Le point d'entrée relaie vers apps, et apps sauvegarde vers backup.</title>
+          <defs>
+            <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4F8EF7"/></marker>
+            <marker id="fg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7a7a84"/></marker>
+          </defs>
+          <g font-family="Manrope, Segoe UI, sans-serif" font-size="13" fill="#A0A0A8">
+            <!-- Extérieur -->
+            <rect x="0" y="8" width="230" height="62" fill="#18181B" stroke="#333338"/>
+            <text x="14" y="32" font-weight="600" font-size="14" fill="#F0F0F2">Postes de l'école</text>
+            <text x="14" y="52">SSH, navigateur, CA interne</text>
+            <rect x="265" y="8" width="230" height="62" fill="#18181B" stroke="#333338"/>
+            <text x="279" y="32" font-weight="600" font-size="14" fill="#F0F0F2">GitHub</text>
+            <text x="279" y="52">dépôt public, CI, images GHCR</text>
+            <rect x="530" y="8" width="230" height="62" fill="#18181B" stroke="#333338"/>
+            <text x="544" y="32" font-weight="600" font-size="14" fill="#F0F0F2">Discord</text>
+            <text x="544" y="52">alertes envoyées par obs</text>
+
+            <!-- Plateforme -->
+            <rect x="0.5" y="100" width="759" height="358" fill="none" stroke="#4F8EF7" stroke-dasharray="5 4"/>
+            <text x="16" y="446" font-weight="600" fill="#4F8EF7">Proxmox VE · nœud de l'école · VLAN 19 (172.31.19.0/24)</text>
+
+            <rect x="250" y="140" width="494" height="60" fill="#1a2438" stroke="#4F8EF7"/>
+            <text x="266" y="164" font-weight="600" font-size="14" fill="#F0F0F2">admin · bastion · .1</text>
+            <text x="266" y="184">Git, Terraform, Ansible, clé d'administration, coffre Ansible Vault</text>
+
+            <!-- Bus d'administration -->
+            <line x1="497" y1="200" x2="497" y2="226" stroke="#7a7a84"/>
+            <line x1="130" y1="226" x2="672" y2="226" stroke="#7a7a84"/>
+            <line x1="130" y1="226" x2="130" y2="236" stroke="#7a7a84" marker-end="url(#fg)"/>
+            <line x1="334" y1="226" x2="334" y2="246" stroke="#7a7a84" marker-end="url(#fg)"/>
+            <line x1="508" y1="226" x2="508" y2="246" stroke="#7a7a84" marker-end="url(#fg)"/>
+            <line x1="672" y1="226" x2="672" y2="246" stroke="#7a7a84" marker-end="url(#fg)"/>
+            <text x="508" y="218" font-size="12" fill="#7a7a84">SSH et Ansible, depuis admin uniquement</text>
+
+            <!-- Point d'entrée doublé -->
+            <rect x="16" y="238" width="228" height="138" fill="#1a2438" stroke="#4F8EF7" stroke-dasharray="5 4"/>
+            <text x="26" y="255" font-weight="600" font-size="12" fill="#4F8EF7">VIP .10 · VRRP (keepalived)</text>
+            <rect x="24" y="264" width="102" height="104" fill="#18181B" stroke="#4F8EF7"/>
+            <text x="34" y="286" font-weight="600" font-size="14" fill="#F0F0F2">edge · .2</text>
+            <text x="34" y="308" font-size="12.5">Traefik v3.7</text><text x="34" y="326" font-size="12.5">priorité 150</text><text x="34" y="344" font-size="12.5">porte la VIP</text>
+            <rect x="134" y="264" width="102" height="104" fill="#18181B" stroke="#333338"/>
+            <text x="144" y="286" font-weight="600" font-size="14" fill="#F0F0F2">edge2 · .6</text>
+            <text x="144" y="308" font-size="12.5">Traefik v3.7</text><text x="144" y="326" font-size="12.5">priorité 100</text><text x="144" y="344" font-size="12.5">prend le relais</text>
+
+            <!-- VM -->
+            <rect x="252" y="248" width="164" height="120" fill="#18181B" stroke="#333338"/>
+            <text x="264" y="272" font-weight="600" font-size="14" fill="#F0F0F2">apps · .3</text>
+            <text x="264" y="294" font-size="12.5">Vaultwarden</text><text x="264" y="312" font-size="12.5">API + worker factures</text><text x="264" y="330" font-size="12.5">PostgreSQL · Redis</text>
+            <rect x="426" y="248" width="164" height="120" fill="#18181B" stroke="#333338"/>
+            <text x="438" y="272" font-weight="600" font-size="14" fill="#F0F0F2">obs · .4</text>
+            <text x="438" y="294" font-size="12.5">Prometheus</text><text x="438" y="312" font-size="12.5">Alertmanager · Blackbox</text><text x="438" y="330" font-size="12.5">Loki · Grafana</text>
+            <rect x="600" y="248" width="144" height="120" fill="#18181B" stroke="#333338"/>
+            <text x="612" y="272" font-weight="600" font-size="14" fill="#F0F0F2">backup · .5</text>
+            <text x="612" y="294" font-size="12.5">Garage (API S3)</text><text x="612" y="312" font-size="12.5">dépôt restic chiffré</text><text x="612" y="330" font-size="12.5" fill="#4F8EF7">protégée</text>
+
+            <!-- Flux -->
+            <polyline points="180,70 180,170 246,170" fill="none" stroke="#4F8EF7" stroke-width="1.5" marker-end="url(#fl)"/>
+            <text x="188" y="160" font-size="12" fill="#4F8EF7">SSH 22</text>
+            <line x1="60" y1="70" x2="60" y2="234" stroke="#4F8EF7" stroke-width="1.5" marker-end="url(#fl)"/>
+            <text x="68" y="160" font-size="12" fill="#4F8EF7">HTTPS 443 · VIP .10</text>
+            <line x1="380" y1="70" x2="380" y2="136" stroke="#7a7a84" stroke-dasharray="4 4" marker-end="url(#fg)"/>
+            <text x="388" y="90" font-size="12" fill="#7a7a84">git pull</text>
+            <polyline points="130,376 130,394 320,394 320,372" fill="none" stroke="#4F8EF7" stroke-width="1.5" marker-end="url(#fl)"/>
+            <text x="150" y="389" font-size="12" fill="#4F8EF7">8081 · 8000</text>
+            <polyline points="370,368 370,418 672,418 672,372" fill="none" stroke="#4F8EF7" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#fl)"/>
+            <text x="440" y="412" font-size="12" fill="#4F8EF7">sauvegarde restic → S3 :3900</text>
+          </g>
+        </svg>
+        <figcaption>Sur chaque VM : node_exporter, cAdvisor et Alloy pour la supervision ; pare-feu entrant refusé par défaut.</figcaption>
+      </figure>
+
+      <div class="table-wrap" style="margin-top:2rem">
+        <table class="data">
+          <thead><tr><th scope="col">VM</th><th scope="col">Rôle</th><th scope="col">Ressources</th></tr></thead>
+          <tbody>
+            <tr><td>admin</td><td>Bastion : Git, Terraform, Ansible. Seule VM créée à la main</td><td>2 vCPU · 2 Go · 20 Go</td></tr>
+            <tr><td>edge</td><td>Point d'entrée HTTPS : Traefik, certificat de la CA interne. Porte l'adresse virtuelle .10 (priorité 150)</td><td>1 vCPU · 1 Go · 10 Go</td></tr>
+            <tr><td>edge2</td><td>Copie identique d'edge (priorité 100) : reprend l'adresse virtuelle si Traefik ou la VM edge tombe</td><td>1 vCPU · 1 Go · 10 Go</td></tr>
+            <tr><td>apps</td><td>Vaultwarden, API et worker factures, PostgreSQL, Redis, sauvegarde</td><td>2 vCPU · 2 Go · 20 Go</td></tr>
+            <tr><td>obs</td><td>Prometheus, Alertmanager, Blackbox, Loki, Grafana</td><td>2 vCPU · 2 Go · 20 Go</td></tr>
+            <tr><td>backup</td><td>Stockage objet Garage pour les sauvegardes, protégé contre la suppression</td><td>1 vCPU · 1 Go · 40 Go</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="code">
+      <p class="sec-label">04 — Infrastructure as code</p>
+      <h2 class="sec-title">Tout part du <em>dépôt Git</em></h2>
+      <p class="sec-intro">Une règle unique : ce qui n'est pas du code finira par être oublié.</p>
+      <ol class="chain">
+        <li><b>Git</b><span>Dépôt public, aucun secret en clair</span></li>
+        <li><b>Intégration continue</b><span>Lint, tests, scan Trivy bloquant, image sur GHCR</span></li>
+        <li><b>Terraform</b><span>Clone un modèle Debian 13 cloud-init : les 5 VM hors admin</span></li>
+        <li><b>Ansible</b><span>9 rôles testés, second passage à changed=0</span></li>
+        <li><b>Renovate</b><span>Mises à jour proposées, vérifiées par la CI</span></li>
+      </ol>
+      <p class="note">
+        La CI a bloqué la montée vers Python 3.15, qu'Ansible ne prenait pas encore en charge, puis une image
+        contenant une faille grave dans zlib, sans aucun changement de code.
+      </p>
+    </section>
+
+    <section id="securite">
+      <p class="sec-label">05 — Sécurité</p>
+      <h2 class="sec-title">Une défense <em>en couches</em></h2>
+      <dl class="defs">
+        <div><dt>Administration</dt><dd>Bastion unique, SSH par clé, root et mots de passe refusés.</dd></div>
+        <div><dt>Réseau</dt><dd>UFW sur chaque VM, entrant refusé par défaut. Les ports publiés par Docker, que UFW ne voit pas, sont filtrés dans la chaîne DOCKER-USER selon la matrice des flux, testée avec témoin.</dd></div>
+        <div><dt>Transport</dt><dd>HTTPS partout avec une autorité de certification interne, alerte 21 jours avant l'expiration.</dd></div>
+        <div><dt>Secrets</dt><dd>Ansible Vault en AES-256, mot de passe du coffre hors du dépôt, rangé dans KeePassXC.</dd></div>
+        <div><dt>Conteneurs</dt><dd>Utilisateur non root, système de fichiers en lecture seule, aucune capacité Linux ; bases de données sur un réseau interne.</dd></div>
+        <div><dt>API factures</dt><dd>Mot de passe haché en bcrypt, limite de débit et taille maximale des envois, dans Traefik.</dd></div>
+      </dl>
+    </section>
+
+    <section id="supervision">
+      <p class="sec-label">06 — Supervision</p>
+      <h2 class="sec-title">Prévenu <em>avant les utilisateurs</em></h2>
+      <p class="sec-intro">
+        Deux points de vue : Prometheus collecte toutes les 30 secondes les métriques des VM et des applications,
+        et Blackbox teste chaque service en HTTPS comme le ferait un utilisateur. Dix règles d'alerte, envoyées sur Discord
+        par Alertmanager, avec un message de résolution.
+      </p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Étape du délai de détection</th><th scope="col">Durée maximale</th></tr></thead>
+          <tbody>
+            <tr><td>Prochaine collecte de Prometheus</td><td>30 s</td></tr>
+            <tr><td>Durée exigée par la règle d'alerte</td><td>2 min</td></tr>
+            <tr><td>Regroupement par Alertmanager</td><td>30 s</td></tr>
+            <tr class="total"><td>Total</td><td>3 min 30 s, pour un objectif de 5 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reprise">
+      <p class="sec-label">07 — Reprise</p>
+      <h2 class="sec-title">La VM détruite, <em>reconstruite en 6 min</em></h2>
+      <p class="sec-intro">
+        Le scénario simule la perte totale de la VM apps : destruction, reconstruction, restauration des données,
+        vérification. Trois factures de test avaient été déposées et sauvegardées juste avant.
+      </p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Outil</th><th scope="col">Durée</th></tr></thead>
+          <tbody>
+            <tr><td>Destruction et recréation de la VM</td><td>Terraform</td><td>26 s</td></tr>
+            <tr><td>Reconfiguration complète</td><td>Ansible</td><td>5 min 00 s</td></tr>
+            <tr><td>Restauration des données</td><td>restic</td><td>40 s</td></tr>
+            <tr><td>Vérification des 3 factures et de Vaultwarden</td><td>curl</td><td>quelques secondes</td></tr>
+            <tr class="total"><td>Total</td><td></td><td>6 min 06 s, pour un objectif de 60 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Pendant ce temps, la supervision avait détecté la panne et alerté sur Discord. L'exercice a aussi révélé deux
+        incidents (clé SSH non chargée, mauvais snapshot choisi), désormais documentés dans les runbooks du dépôt.
+      </p>
+    </section>
+
+    <section id="disponibilite">
+      <p class="sec-label">08 — Haute disponibilité</p>
+      <h2 class="sec-title">Le point d'entrée, <em>doublé</em></h2>
+      <p class="sec-intro">
+        Reconstruire vite ne suffit pas : pendant la reconstruction, les sites sont coupés. J'ai classé les services
+        selon leur durée maximale d'interruption admissible (DMIA), puis doublé le plus critique, Traefik, qui ne stocke
+        rien. edge et edge2 partagent l'adresse virtuelle .10 grâce à keepalived (VRRP), et les noms *.lab.internal
+        pointent vers cette adresse, jamais vers une VM.
+      </p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th scope="col">Situation</th><th scope="col">Priorités</th><th scope="col">Ce qui se passe</th></tr></thead>
+          <tbody>
+            <tr><td>Normal</td><td>edge 150 · edge2 100</td><td>edge porte l'adresse virtuelle</td></tr>
+            <tr><td>Traefik tombe sur edge</td><td>edge 90 · edge2 100</td><td>Deux tests échouent en 4 s, edge2 prend l'adresse</td></tr>
+            <tr><td>La VM edge s'éteint</td><td>edge2 100 seule</td><td>edge2 prend l'adresse au bout de 3 s environ</td></tr>
+            <tr><td>Retour d'edge</td><td>edge 150 · edge2 100</td><td>edge reprend l'adresse automatiquement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Bascule testée en coupant Traefik pendant des requêtes en boucle : les réponses continuent par edge2. Limites
+        assumées : les deux VM sont sur le même nœud Proxmox, et apps (PostgreSQL, Vaultwarden) n'est pas encore doublée.
+      </p>
+    </section>
+
+    <section id="lecons">
+      <p class="sec-label">09 — Retour d'expérience</p>
+      <h2 class="sec-title">Ce que les erreurs <em>m'ont appris</em></h2>
+      <dl class="defs">
+        <div><dt>Tester l'assemblage</dt><dd>Mes rôles passaient tous leurs tests, mais l'inventaire déclarait deux fois la même VM. Seul un audit l'a révélé, avec trois autres erreurs.</dd></div>
+        <div><dt>Corriger à la source</dt><dd>La partition d'échange bloquait l'agrandissement du disque : 4,2 Go sur 20. J'ai corrigé le modèle plutôt que chaque VM.</dd></div>
+        <div><dt>Ranger un secret avant de le créer</dt><dd>Une phrase de passe perdue m'a coûté la recréation complète des VM.</dd></div>
+      </dl>
+    </section>
+
+    <section id="competences">
+      <p class="sec-label">10 — Compétences</p>
+      <h2 class="sec-title">Compétences <em>mobilisées</em></h2>
+      <ul class="ref-list">
+        <li><span class="ref-code">B2.1</span><div><h3>Concevoir une solution d'infrastructure réseau</h3><p>Exigences chiffrées, une VM par rôle, plan d'adressage, matrice des flux et contrôle de collision des réseaux. Services critiques classés (DMIA, PDMA) et solutions de haute disponibilité comparées.</p></div></li>
+        <li><span class="ref-code">B2.2</span><div><h3>Installer, tester et déployer une solution d'infrastructure réseau</h3><p>Modèle cloud-init, Terraform, 9 rôles Ansible testés avec Molecule (dont keepalived), intégration continue, dossier et runbooks d'exploitation.</p></div></li>
+        <li><span class="ref-code">B2.3</span><div><h3>Exploiter, dépanner et superviser une solution d'infrastructure réseau</h3><p>Supervision et alertes, sauvegardes testées, exercice de reprise chronométré, bascule VRRP testée, runbooks de dépannage versionnés dans Git.</p></div></li>
+      </ul>
+    </section>
+
+    <section id="documents">
+      <p class="sec-label">11 — Documents</p>
+      <h2 class="sec-title">Documents du <em>projet</em></h2>
+      <div data-docs="e6_infra"></div>
+    </section>
+
+    <nav class="pager" aria-label="Projets de l'épreuve E6">
+      <a href="e6.html"><span>Retour</span>Épreuve E6</a>
+    </nav>
+    <footer class="site-footer" id="site-footer"></footer>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

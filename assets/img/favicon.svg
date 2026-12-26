@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Paul Lechevallier">
+  <rect width="64" height="64" rx="12" fill="#111113"/>
+  <rect x="1" y="1" width="62" height="62" rx="11" fill="none" stroke="#4F8EF7" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M13 15h14a9.5 9.5 0 0 1 0 19h-7v15h-7z M20 21.5v6h7a3 3 0 0 0 0-6z" fill="#F0F0F2" fill-rule="evenodd"/>
+  <path d="M38 15h7v27h9v7H38z" fill="#4F8EF7"/>
+</svg>

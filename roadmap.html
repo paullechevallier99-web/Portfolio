@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap DevOps · Paul Lechevallier</title>
+  <meta name="description" content="Progression de Paul Lechevallier, BTS SIO SISR, sur la roadmap DevOps de roadmap.sh : compétences validées et leurs preuves.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/roadmap.css">
+</head>
+<body data-page="veille">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-bg-num" aria-hidden="true">DevOps</div>
+      <div class="hero-inner">
+        <p class="hero-tag"><span><a href="veille.html">Veille technologique</a> · Compétence B1.6</span></p>
+        <h1 class="hero-h1 is-page">Roadmap <span class="name-last">DevOps</span></h1>
+        <p class="hero-sub">
+          Ma progression sur la feuille de route <a href="https://roadmap.sh/devops" target="_blank" rel="noopener">roadmap.sh/devops</a> :
+          chaque compétence validée est reliée à une <strong>réalisation</strong> qui la prouve.
+        </p>
+        <div class="hero-stats">
+          <div><div class="hero-stat-val" id="st-pct">0<span>%</span></div><div class="hero-stat-lab">Progression pondérée</div></div>
+          <div><div class="hero-stat-val" id="st-rec">0<span>/0</span></div><div class="hero-stat-lab">Recommandées validées</div></div>
+          <div><div class="hero-stat-val" id="st-val">0</div><div class="hero-stat-lab">Compétences validées</div></div>
+          <div><div class="hero-stat-val" id="st-cur">0</div><div class="hero-stat-lab">En cours</div></div>
+        </div>
+        <p class="rm-note">Une compétence recommandée compte 5 fois plus que les autres dans la progression.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#roadmap">Voir la roadmap</a>
+          <a class="btn-ghost" href="https://roadmap.sh/devops" target="_blank" rel="noopener">roadmap.sh/devops</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <p class="sec-label">01 — Roadmap</p>
+      <h2 class="sec-title">Compétences <em>par domaine</em></h2>
+      <p class="sec-intro">Clique sur une compétence pour voir sa preuve. Le badge « reco » signale l'outil recommandé du domaine.</p>
+
+      <div class="rm-bar" id="rm-local" hidden>
+        <span>Modifications enregistrées dans ce navigateur uniquement. Exporte le fichier et remplace <code>assets/js/roadmap-data.js</code> pour les mettre en ligne.</span>
+        <button class="btn-ghost" type="button" id="rm-reset">Revenir à la version en ligne</button>
+      </div>
+
+      <div class="rm-filters">
+        <input id="rm-q" type="search" placeholder="Rechercher (Docker, Ansible, DNS…)" aria-label="Rechercher une compétence">
+        <div class="rm-seg" id="rm-fs" role="group" aria-label="Filtrer par statut">
+          <button type="button" data-f="all" aria-pressed="true">Toutes</button>
+          <button type="button" data-f="2" aria-pressed="false">Validées</button>
+          <button type="button" data-f="1" aria-pressed="false">En cours</button>
+          <button type="button" data-f="0" aria-pressed="false">À voir</button>
+        </div>
+        <button type="button" class="rm-toggle" id="rm-rec" aria-pressed="false">Recommandées uniquement</button>
+      </div>
+      <div class="rm-legend">
+        <span><i class="lg s2"></i>Validée</span><span><i class="lg s1"></i>En cours</span><span><i class="lg s0"></i>À voir</span>
+      </div>
+
+      <div class="rm-tools rm-tools-top">
+        <button type="button" class="rm-toggle" id="rm-edit" aria-pressed="false">Mode édition</button>
+        <span id="rm-edit-tools" hidden>
+          <button type="button" class="btn-ghost" id="rm-undo" disabled>Annuler</button>
+          <button type="button" class="btn-primary" id="rm-exp">Exporter roadmap-data.js</button>
+          <button type="button" class="btn-ghost" id="rm-impb">Importer</button>
+          <input type="file" id="rm-imp" accept=".js,.json,application/json,text/javascript" hidden>
+        </span>
+      </div>
+
+      <div class="rm-path" id="rm-path"></div>
+      <p class="rm-empty" id="rm-empty" hidden>Aucune compétence ne correspond.</p>
+
+    </section>
+
+    <nav class="pager" aria-label="Veille technologique">
+      <a href="veille.html"><span>Retour</span>Veille technologique</a>
+    </nav>
+    <footer class="site-footer" id="site-footer"></footer>
+  </main>
+
+  <dialog class="rm-dlg" id="rm-dlg">
+    <form id="rm-frm" method="dialog">
+      <p class="sec-label" id="rm-dsec"></p>
+      <h3 id="rm-dtit"></h3>
+      <div id="rm-view"></div>
+      <fieldset id="rm-fields">
+        <div class="rm-seg rm-st" role="radiogroup" aria-label="Statut">
+          <label><input type="radio" name="s" value="0" id="rm-s0"><span>À voir</span></label>
+          <label><input type="radio" name="s" value="1" id="rm-s1"><span>En cours</span></label>
+          <label><input type="radio" name="s" value="2" id="rm-s2"><span>Validée</span></label>
+        </div>
+        <label class="rm-fl">Date de validation<input type="date" id="rm-fd"></label>
+        <label class="rm-fl">Preuve ou réalisation<textarea id="rm-fp" rows="4"></textarea></label>
+        <label class="rm-fl">Lien vers la preuve<input type="url" id="rm-fu" placeholder="https://"></label>
+      </fieldset>
+      <div class="rm-act">
+        <button type="button" class="btn-ghost" id="rm-close">Fermer</button>
+        <button type="submit" class="btn-primary" id="rm-save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="rm-toast" id="rm-toast" role="status"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/roadmap-data.js"></script>
+  <script src="assets/js/roadmap.js"></script>
+</body>
+</html>

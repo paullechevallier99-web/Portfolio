@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veille technologique · Paul Lechevallier</title>
+  <meta name="description" content="Veille technologique de Paul Lechevallier, BTS SIO SISR : mémo de commandes Obsidian et fiches de veille.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="veille">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="hero-bg-num" aria-hidden="true">Veille</div>
+      <div class="hero-inner">
+        <p class="hero-tag">Veille technologique · Compétence B1.6</p>
+        <h1 class="hero-h1 is-page">Veille <span class="name-last">techno</span></h1>
+        <p class="hero-sub">
+          Ma base de connaissances dans Obsidian et mes fiches de veille sur les technologies que j'utilise dans mes projets.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#fiches">Mes fiches de veille</a>
+          <a class="btn-ghost" href="#memo">Mon mémo Obsidian</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="outils">
+      <p class="sec-label">01 — Outils</p>
+      <h2 class="sec-title">Mes outils de <em>veille</em></h2>
+      <p class="sec-intro">Les outils qui me servent à suivre l'actualité, ranger ce que j'apprends et orienter ma progression.</p>
+      <div class="fiche-grid">
+        <a class="fiche-card" href="https://www.linkedin.com/in/paul-lechevallier-2b2532324/" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">💼</span>
+          <span class="fiche-label">Outil de veille</span>
+          <h3>LinkedIn</h3>
+          <p>Suivi de professionnels, d'éditeurs et d'actualités de l'infrastructure et du DevOps</p>
+          <span class="ent-card-link">Voir mon profil ↗</span>
+        </a>
+        <a class="fiche-card" href="#memo">
+          <span class="fiche-icon" aria-hidden="true">🗂️</span>
+          <span class="fiche-label">Outil de veille</span>
+          <h3>Obsidian</h3>
+          <p>Ma base de connaissances : notes reliées, commandes et retours d'expérience</p>
+          <span class="ent-card-link">Voir mon mémo ↓</span>
+        </a>
+        <a class="fiche-card" href="roadmap.html">
+          <span class="fiche-icon" aria-hidden="true">🧭</span>
+          <span class="fiche-label">Outil de veille</span>
+          <h3>Roadmap DevOps</h3>
+          <p>Ma progression sur roadmap.sh/devops : compétences validées et leurs preuves</p>
+          <span class="ent-card-link">Voir ma progression →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="memo">
+      <p class="sec-label">02 — Obsidian</p>
+      <h2 class="sec-title">Mon mémo de commandes dans <em>Obsidian</em></h2>
+      <p class="sec-intro">
+        Je ne cherche pas à tout retenir par cœur : je cherche à savoir où retrouver l'information.
+        Dans mon coffre Obsidian, chaque domaine a sa note, avec les commandes utilisées en formation et en entreprise,
+        ce qu'elles font et le projet où je m'en suis servi. Les notes sont reliées entre elles et classées par tags, ce qui
+        en fait mon environnement d'apprentissage personnel (B1.6). Voici un extrait des commandes que j'y garde.
+      </p>
+      <div class="cmd-grid">
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Conteneurs</span><h3>Docker et Docker Compose</h3><p>TP Nextcloud, infra-pme</p></div>
+          <ul class="cmd-list"><li><code>docker compose up -d</code><span>Lancer la pile en arrière-plan</span></li><li><code>docker compose ps</code><span>État des conteneurs</span></li><li><code>docker compose logs -f app</code><span>Suivre les journaux en temps réel</span></li><li><code>docker compose exec db mariadb-dump -u root -p nextcloud &gt; dump.sql</code><span>Exporter une base de données</span></li><li><code>docker compose pull &amp;&amp; docker compose up -d</code><span>Mettre à jour les images</span></li></ul>
+        </article>
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Systèmes</span><h3>Linux Debian</h3><p>Serveur Debian, infra-pme</p></div>
+          <ul class="cmd-list"><li><code>systemctl status apache2</code><span>État d'un service</span></li><li><code>journalctl -u ssh -f</code><span>Journaux d'un service en direct</span></li><li><code>crontab -e</code><span>Planifier une tâche (sauvegarde)</span></li><li><code>chown -R www-data: /var/www</code><span>Changer le propriétaire</span></li><li><code>ufw status verbose</code><span>Règles du pare-feu</span></li></ul>
+        </article>
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Réseau</span><h3>Cisco IOS</h3><p>Réseau segmenté en VLAN</p></div>
+          <ul class="cmd-list"><li><code>show vlan brief</code><span>Liste des VLAN et des ports</span></li><li><code>show ip interface brief</code><span>État des interfaces</span></li><li><code>show running-config</code><span>Configuration en cours</span></li><li><code>show access-lists</code><span>ACL et compteurs</span></li><li><code>copy running-config startup-config</code><span>Sauvegarder la configuration</span></li></ul>
+        </article>
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Sécurité</span><h3>OpenSSL et certificats</h3><p>TP Nextcloud</p></div>
+          <ul class="cmd-list"><li><code>openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout cle.key -out cert.crt</code><span>Certificat auto-signé</span></li><li><code>openssl x509 -in cert.crt -noout -dates</code><span>Dates de validité</span></li><li><code>openssl s_client -connect localhost:443</code><span>Tester une connexion TLS</span></li></ul>
+        </article>
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Windows</span><h3>PowerShell et WSL2</h3><p>TP Nextcloud, recensement du parc</p></div>
+          <ul class="cmd-list"><li><code>wsl --install</code><span>Installer WSL2</span></li><li><code>Get-ComputerInfo</code><span>Informations matérielles et système</span></li><li><code>Get-CimInstance Win32_BIOS</code><span>Numéro de série du poste</span></li><li><code>Test-NetConnection hote -Port 443</code><span>Tester un port distant</span></li></ul>
+        </article>
+        <article class="cmd-note">
+          <div class="cmd-note-head"><span class="cmd-note-label">Automatisation</span><h3>Git, Terraform et Ansible</h3><p>infra-pme, API Zendesk et Wrike</p></div>
+          <ul class="cmd-list"><li><code>git log --oneline --graph</code><span>Historique lisible</span></li><li><code>terraform plan</code><span>Prévisualiser les changements</span></li><li><code>terraform apply</code><span>Appliquer l'infrastructure</span></li><li><code>ansible-playbook -i inventaire site.yml --check --diff</code><span>Tester un playbook sans rien modifier</span></li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="fiches">
+      <p class="sec-label">03 — Fiches</p>
+      <h2 class="sec-title">Mes fiches de <em>veille</em></h2>
+      <p class="sec-intro">Une fiche par technologie : définition, architecture, fonctionnement, avantages et risques, bonnes pratiques de sécurité, cas d'usage, actualités et sources.</p>
+      <div class="fiche-grid">
+        <a class="fiche-card" href="documents/veille/Veille-Linux.pdf" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">🐧</span>
+          <span class="fiche-label">Fiche de veille</span>
+          <h3>Linux</h3>
+          <p>Système d'exploitation open source et noyau universel</p>
+          <span class="ent-card-link">Lire la fiche ↗</span>
+        </a>
+        <a class="fiche-card" href="documents/veille/Veille-Docker.pdf" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">🐳</span>
+          <span class="fiche-label">Fiche de veille</span>
+          <h3>Docker</h3>
+          <p>Conteneurisation et orchestration dans les systèmes modernes</p>
+          <span class="ent-card-link">Lire la fiche ↗</span>
+        </a>
+        <a class="fiche-card" href="documents/veille/Veille-Vault.pdf" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">🔐</span>
+          <span class="fiche-label">Fiche de veille</span>
+          <h3>Vault</h3>
+          <p>Gestion centralisée et sécurisée des secrets</p>
+          <span class="ent-card-link">Lire la fiche ↗</span>
+        </a>
+        <a class="fiche-card" href="documents/veille/Veille-Token.pdf" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">🔑</span>
+          <span class="fiche-label">Fiche de veille</span>
+          <h3>Le Token</h3>
+          <p>Authentification et autorisation dans les systèmes modernes</p>
+          <span class="ent-card-link">Lire la fiche ↗</span>
+        </a>
+        <a class="fiche-card" href="documents/veille/Veille-Flask.pdf" target="_blank" rel="noopener">
+          <span class="fiche-icon" aria-hidden="true">📌</span>
+          <span class="fiche-label">Fiche de veille</span>
+          <h3>Flask</h3>
+          <p>Framework web Python léger, micro-framework</p>
+          <span class="ent-card-link">Lire la fiche ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="site-footer"></footer>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
